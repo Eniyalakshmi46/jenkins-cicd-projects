@@ -10,11 +10,10 @@ pipeline {
   stages {
     stage('Preparation') {
       steps {
-        bat '''
-          echo "Build started!"
-          echo "Branch: ${GIT_BRANCH}"
-          echo "Build Number: ${BUILD_NUMBER}"
-         dir '''
+        bat ''
+           echo Branch: %GIT_BRANCH%
+           echo Build Number: %BUILD_NUMBER%
+         dir ''
       }
     }
 
@@ -42,13 +41,13 @@ pipeline {
         dir("${PROJECT_DIR}") {
           bat '''
             export PATH=$PATH:/usr/local/bin
-            echo "Deploying app using PM2..."
+            bat "Deploying app using PM2..."
 
             if pm2 list | grep -q "${PM2_APP_NAME}"; then
-              echo "App exists -> Restarting..."
+              bat "App exists -> Restarting..."
               pm2 restart "${PM2_APP_NAME}"
             else
-              echo "App not found -> Starting..."
+              bat "App not found -> Starting..."
               pm2 start index.js --name "${PM2_APP_NAME}"
             fi
 
