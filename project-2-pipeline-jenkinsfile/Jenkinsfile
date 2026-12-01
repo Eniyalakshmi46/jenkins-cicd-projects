@@ -10,7 +10,7 @@ pipeline {
   stages {
     stage('Preparation') {
       steps {
-        sh '''
+        bat '''
           echo "Build started!"
           echo "Branch: ${GIT_BRANCH}"
           echo "Build Number: ${BUILD_NUMBER}"
@@ -21,7 +21,7 @@ pipeline {
     stage('Install Dependencies') {
       steps {
         dir("${PROJECT_DIR}") {
-          sh 'npm install'
+          bat 'npm install'
         }
       }
     }
@@ -29,7 +29,7 @@ pipeline {
     stage('Run Tests') {
       steps {
         dir("${PROJECT_DIR}") {
-          sh 'npm test'
+          bat 'npm test'
         }
       }
     }
@@ -40,7 +40,7 @@ pipeline {
       }
       steps {
         dir("${PROJECT_DIR}") {
-          sh '''
+          bat '''
             export PATH=$PATH:/usr/local/bin
             echo "Deploying app using PM2..."
 
