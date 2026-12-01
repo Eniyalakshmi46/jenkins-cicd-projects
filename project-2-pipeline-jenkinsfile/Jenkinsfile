@@ -14,8 +14,7 @@ pipeline {
           echo "Build started!"
           echo "Branch: ${GIT_BRANCH}"
           echo "Build Number: ${BUILD_NUMBER}"
-          ls -la
-        '''
+          ls -la '''
       }
     }
 
